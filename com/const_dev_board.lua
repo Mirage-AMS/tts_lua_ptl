@@ -9,10 +9,12 @@ PREFIX_MA_STD01 = "MA_STD01"
 PREFIX_MA_STD02 = "MA_STD02"
 PREFIX_MA_DLC01 = "MA_DLC01"
 PREFIX_MA_DLC02 = "MA_DLC02"
+PREFIX_MA_DLC03 = "MA_DLC03"
 PREFIX_CO_STD01 = "CO_STD01"
 PREFIX_CO_STD02 = "CO_STD02"
 PREFIX_CO_DLC01 = "CO_DLC01"
 PREFIX_CO_DLC02 = "CO_DLC02"
+PREFIX_CO_DLC03 = "CO_DLC03"
 PREFIX_RO_INT01 = "RO_INT01"
 PREFIX_RO_INT02 = "RO_INT02"
 PREFIX_RO_INT03 = "RO_INT03"
@@ -25,8 +27,8 @@ PREFIX_AC_STD02 = "AC_STD02"
 
 DECK_LIST = {
     PREFIX_MO_STD01, PREFIX_FO_STD01, PREFIX_DU_STD01,
-    PREFIX_MA_STD01, PREFIX_MA_STD02, PREFIX_MA_DLC01, PREFIX_MA_DLC02,
-    PREFIX_CO_STD01, PREFIX_CO_STD02, PREFIX_CO_DLC01, PREFIX_CO_DLC02,
+    PREFIX_MA_STD01, PREFIX_MA_STD02, PREFIX_MA_DLC01, PREFIX_MA_DLC02, PREFIX_MA_DLC03,
+    PREFIX_CO_STD01, PREFIX_CO_STD02, PREFIX_CO_DLC01, PREFIX_CO_DLC02, PREFIX_CO_DLC03,
     PREFIX_RO_INT01, PREFIX_RO_INT02, PREFIX_RO_INT03,
     PREFIX_RO_INF01, PREFIX_RO_INF02, PREFIX_RO_INF03,
     PREFIX_LG_STD01, PREFIX_AC_STD01, PREFIX_AC_STD02,
@@ -72,11 +74,16 @@ DECK_INFO = {
          "幽冥海葵","囤积居奇","商业直觉","雇佣小队","遗忘魔药",
          "工匠笔记","羊皮古卷","探险笔记","采集机巧","化身假面",
     },
-    [PREFIX_MA_DLC02] = {
+[PREFIX_MA_DLC02] = {
          "天仙子","山楂","迷迭香","白银","鳕鱼",
          "河狸","野猪","驼鹿","剑鱼","奇货可居",
          "失而复得","心灵支配","回显魔药","头盔","命运之眼",
-    },
+     },
+    [PREFIX_MA_DLC03] = {
+         "可可","血树","玉果","孔雀石","萤石",
+         "红锑石","磁石","冰洲石","海象","蓝莲苦蜜",
+         "供货名单","丰壤灵药","深岩驮兽","灵魂注能","律动核心",
+     },
 
     -- Conventicle ----------------------------------------------------
     [PREFIX_CO_STD01] = {
@@ -103,14 +110,22 @@ DECK_INFO = {
          "灼之地带","岚之轻语","生命汲取","迅风快斩","灵魂奇旅",
          "灵识吞灭","点石成金","开业酬宾","元素洪流","魔力凝滞",
     },
-    [PREFIX_CO_DLC02] = {
+[PREFIX_CO_DLC02] = {
          "派遣园丁","派遣矿工","派遣护卫","派遣文书","万事通",
          "行会救济","从业培训","利滚利","认知革新","鼻烟",
          "蜜罐陷阱","骨制工具","羽毛笔","潘多拉魔盒","白女巫之祝",
          "诗之蜜酒","永恒之枪","魔龙之心","地脉残响","水润万物",
          "火力感应","风刃穿心","万川映影","焚心燃烬","乘风驭运",
          "魔偶行军","移形化影","福至心灵","强迫劳动","通货膨胀",
-    },
+     },
+    [PREFIX_CO_DLC03] = {
+         "按兵不动","寻踪不辍","百折不挠","生生不息","风物互考",
+         "无主清算","力挽狂澜","天选之人","历战之躯","登船斧",
+         "聚光镜","黑火药","低语法杖","折光棱镜","万灵魔药",
+         "獠牙号角","千面视界","异邦奇鉴","枯而复荣","浊而复清",
+         "幽而复明","徐而复疾","岩土代行","狂涛暗涌","炽焰天劫",
+         "海市蜃楼","追风逐电","雾海钩沉","往日之影","暗影无匿",
+     },
 
     -- Role -----------------------------------------------------------
     [PREFIX_RO_INT01] = {
@@ -154,7 +169,7 @@ DECK_INFO = {
 
     -- Accessory ------------------------------------------------------
     [PREFIX_AC_STD01] = {
-     "烂草","足金","赐福圣水","魔偶","碎石",
+        "烂草","足金","赐福圣水","魔偶","碎石","蜃景",
     },
     [PREFIX_AC_STD02] = {
         "雏鹰/矛隼", "波罗斯/玛格波罗斯", "波罗斯/玛格波罗斯"
@@ -166,6 +181,7 @@ NAME_ZONE_DEVELOPMENT = "zone_development"
 NAME_CONTAINER_ACCESSORY_ROTTEN_GRASS = "container_accessory_rotten_grass"
 NAME_CONTAINER_ACCESSORY_GOLD = "container_accessory_gold"
 NAME_CONTAINER_ACCESSORY_GOLEM = "container_accessory_golem"
+NAME_CONTAINER_ACCESSORY_MIRAGE = "container_accessory_mirage"
 
 DEVELOPMENT_ZONE_DISPLAY_SLOT_SETUP = {
     -- 1st part
@@ -194,6 +210,8 @@ DEVELOPMENT_ZONE_DISPLAY_SLOT_SETUP = {
     -- 6th part
     [PREFIX_AC_STD01] = 21,
     [PREFIX_AC_STD02] = 22,
+    [PREFIX_MA_DLC03] = 23,
+    [PREFIX_CO_DLC03] = 24,
 }
 
 PARAM_DEV_BOARD_HEIGHT = 2.0
@@ -216,6 +234,7 @@ CONTAINER_REGISTER_DICT = {
     [NAME_CONTAINER_ACCESSORY_ROTTEN_GRASS] = {origin = EnumItemOrigin.DEV_DECK, prefix = PREFIX_AC_STD01, index = 1},
     [NAME_CONTAINER_ACCESSORY_GOLD]         = {origin = EnumItemOrigin.DEV_DECK, prefix = PREFIX_AC_STD01, index = 2},
     [NAME_CONTAINER_ACCESSORY_GOLEM]        = {origin = EnumItemOrigin.DEV_DECK, prefix = PREFIX_AC_STD01, index = 4},
+    [NAME_CONTAINER_ACCESSORY_MIRAGE]       = {origin = EnumItemOrigin.DEV_DECK, prefix = PREFIX_AC_STD01, index = 6},
 }
 
 -- VAR
@@ -223,3 +242,4 @@ GUID_DEV_BOARD = "877790"
 GUID_CONTAINER_ACCESSORY_ROTTEN_GRASS = "2d9f73"
 GUID_CONTAINER_ACCESSORY_GOLD = "4e26c2"
 GUID_CONTAINER_ACCESSORY_GOLEM = "238db5"
+GUID_CONTAINER_ACCESSORY_MIRAGE = ""

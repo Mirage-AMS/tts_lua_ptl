@@ -4,6 +4,7 @@ require("com/enum_const")
 --Boards ----------------------------------------------------------------------------------
 NAME_BOARD_GAME = "game_board"
 NAME_BOARD_MECHANISM = "mechanism_board"
+NAME_BOARD_MECHANISM_DLC03 = "mechanism_board_dlc03"
 
 -- Buttons ----------------------------------------------------------------------------
 GAME_BOARD_BUTTON_SCALE = {x=0.6,z=0.6,y=1}
@@ -58,9 +59,10 @@ PARAM_GAME_BOARD_SWITCH_BUTTON_CHANGE = {
         [EnumGameGoal.STANDARD] = {label = "传奇-标准", tooltip = "点击切换至传奇-快速", color = __BUTTON_COLOR_YELLOW},
     },
     [2] = {
-        [EnumDeckSet.STD] = {label = "环境-新手", tooltip = "点击切换至环境-标准（B/C/D）", color = __BUTTON_COLOR_DEFAULT},
-        [EnumDeckSet.DLC02] = {label ="环境-标准", tooltip = "点击切换至环境-退标（A/B/C）", color = __BUTTON_COLOR_PURPLE},
-        [EnumDeckSet.DLC01] = {label ="环境-退标", tooltip = "点击切换至环境-新手（A/B）", color = __BUTTON_COLOR_YELLOW},
+        [EnumDeckSet.STD] = {label = "环境-新手", tooltip = "点击切换至环境-标准（C/D/E）", color = __BUTTON_COLOR_DEFAULT},
+        [EnumDeckSet.DLC03] = {label ="环境-标准", tooltip = "点击切换至环境-退标1（B/C/D）", color = __BUTTON_COLOR_PURPLE},
+        [EnumDeckSet.DLC02] = {label ="环境-退标1", tooltip = "点击切换至环境-退标2（A/B/C）", color = __BUTTON_COLOR_YELLOW},
+        [EnumDeckSet.DLC01] = {label ="环境-退标2", tooltip = "点击切换至环境-新手（A/B）", color = __BUTTON_COLOR_GREEN},
     },
     [3] = {
         [false] = {label = "角色-禁用", tooltip = "点击启用角色", color = __BUTTON_COLOR_DEFAULT},
@@ -132,3 +134,4 @@ LIST_PARAM_SCRIPTING_ROLE_PICK = {
 -- variant
 GUID_GAME_BOARD = "ef690b"
 GUID_MECHANISM_BOARD = "939566"
+GUID_MECHANISM_BOARD_DLC03 = ""

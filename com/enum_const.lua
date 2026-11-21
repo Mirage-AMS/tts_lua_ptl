@@ -20,8 +20,9 @@ DevMode = Enum({ DEV = 1, GUEST = 2, })
 ---@field STD number
 ---@field DLC01 number
 ---@field DLC02 number
+---@field DLC03 number
 ---@field __call(number): boolean
-EnumDeckSet = Enum({ STD = 1, DLC01 = 2, DLC02 = 3,})
+EnumDeckSet = Enum({ STD = 1, DLC01 = 2, DLC02 = 3, DLC03 = 4,})
 
 ---@class EnumGameGoal
 ---@field QUICK number

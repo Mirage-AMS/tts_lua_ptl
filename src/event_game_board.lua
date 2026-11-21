@@ -157,12 +157,17 @@ local function updateDeckSet(deckSet)
     elseif deckSet == EnumDeckSet.DLC02 then
         zoneReflect[NAME_ZONE_CONVENTICLE] = {PREFIX_CO_DLC02, PREFIX_CO_DLC01, PREFIX_CO_STD02,}
         zoneReflect[NAME_ZONE_MARKET] = {PREFIX_MA_DLC02, PREFIX_MA_DLC01, PREFIX_MA_STD02,}
+    elseif deckSet == EnumDeckSet.DLC03 then
+        zoneReflect[NAME_ZONE_CONVENTICLE] = {PREFIX_CO_DLC03, PREFIX_CO_DLC02, PREFIX_CO_DLC01,}
+        zoneReflect[NAME_ZONE_MARKET] = {PREFIX_MA_DLC03, PREFIX_MA_DLC02, PREFIX_MA_DLC01,}
     end
 
     -- set board visibility
     local boardReflect = {
-        -- 默认隐藏，只有 DLC01/DLC02 才开启
-        [NAME_BOARD_MECHANISM] = (deckSet == EnumDeckSet.DLC01 or deckSet == EnumDeckSet.DLC02)
+        -- 旧机制面板：DLC01/DLC02/DLC03 显示
+        [NAME_BOARD_MECHANISM] = (deckSet == EnumDeckSet.DLC01 or deckSet == EnumDeckSet.DLC02 or deckSet == EnumDeckSet.DLC03),
+        -- 新机制面板：DLC03 显示
+        [NAME_BOARD_MECHANISM_DLC03] = (deckSet == EnumDeckSet.DLC03 or false)
     }
 
     -- execution
@@ -294,7 +299,7 @@ onButtonClickSwitchGameGoal = onButtonClickToggle(
 
 onButtonClickSwitchDeckSet = onButtonClickToggle(
     "deck_set",
-    {EnumDeckSet.STD, EnumDeckSet.DLC02, EnumDeckSet.DLC01},
+    {EnumDeckSet.STD, EnumDeckSet.DLC03, EnumDeckSet.DLC02, EnumDeckSet.DLC01},
     function() return GAME:getPublicService():getGameModeManager().deck_set end
 )
 

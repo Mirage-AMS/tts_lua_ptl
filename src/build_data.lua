@@ -168,12 +168,14 @@ function buildDefaultData()
                     [NAME_CONTAINER_ACCESSORY_ROTTEN_GRASS] = {guid = GUID_CONTAINER_ACCESSORY_ROTTEN_GRASS},
                     [NAME_CONTAINER_ACCESSORY_GOLD] = {guid = GUID_CONTAINER_ACCESSORY_GOLD},
                     [NAME_CONTAINER_ACCESSORY_GOLEM] = {guid = GUID_CONTAINER_ACCESSORY_GOLEM},
+                    [NAME_CONTAINER_ACCESSORY_MIRAGE] = {guid = GUID_CONTAINER_ACCESSORY_MIRAGE},
                 },
                 boards = {
                     [NAME_BOARD_MAIN] = { guid = GUID_MAIN_BOARD },
                     [NAME_BOARD_GAME] = { guid = GUID_GAME_BOARD },
                     [NAME_BOARD_DEVELOPMENT] = { guid = GUID_DEV_BOARD },
                     [NAME_BOARD_MECHANISM] = {guid = GUID_MECHANISM_BOARD },
+                    [NAME_BOARD_MECHANISM_DLC03] = {guid = GUID_MECHANISM_BOARD_DLC03 },
                     [NAME_BOARD_BP_DISPLAY] = { guid = GUID_BP_DISPLAY_BOARD },
                 },
                 displayBoards = {
