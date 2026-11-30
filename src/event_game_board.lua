@@ -131,7 +131,7 @@ end
 local function updateDeckSet(deckSet)
     -- clean up
     local publicService = GAME:getPublicService()
-    for _, zoneName in ipairs(PUBLIC_ZONE_NAME_LIST) do
+    for _, zoneName in ipairs({NAME_ZONE_CONVENTICLE, NAME_ZONE_MARKET}) do
         local zone = publicService:getPublicZone(zoneName)
         if not zone then
             error("fatal error: publicService:getPublicZone(\"" .. zoneName .. "\") is nil")
@@ -143,11 +143,7 @@ local function updateDeckSet(deckSet)
     if not EnumDeckSet(deckSet) then
         error("fatal error: not recognize deckSet: " .. tostring(deckSet))
     end
-    local zoneReflect = {
-        [NAME_ZONE_MOUNTAIN] = {PREFIX_MO_STD01, },
-        [NAME_ZONE_FOREST] = {PREFIX_FO_STD01, },
-        [NAME_ZONE_DUNGEON] = {PREFIX_DU_STD01, },
-    }
+    local zoneReflect = {}
     if deckSet == EnumDeckSet.STD then
         zoneReflect[NAME_ZONE_CONVENTICLE] = {PREFIX_CO_STD02, PREFIX_CO_STD01,}
         zoneReflect[NAME_ZONE_MARKET] = {PREFIX_MA_STD02, PREFIX_MA_STD01,}
@@ -175,33 +171,50 @@ local function updateDeckSet(deckSet)
     setBoardVisibility(boardReflect)
 end
 
--- update enable role
----@param enableRole boolean
-local function updateEnableRole(enableRole)
-    -- clean up
-    local zoneName = NAME_ZONE_ROLE_PICK
-    local rolePickZone = GAME:getPublicService():getPublicZone(zoneName)
+-- update character mode
+---@param characterMode number
+local function updateCharacterMode(characterMode)
+    -- clean up role pick zone
+    local rolePickZone = GAME:getPublicService():getPublicZone(NAME_ZONE_ROLE_PICK)
     if not rolePickZone then
         error("fatal error: role pick zone is nil")
     end
     rolePickZone:destructDeck()
-    -- set new deck set
-    if enableRole then
+
+    if characterMode ~= EnumCharacterMode.NONE then
         local zoneReflect = {
             [NAME_ZONE_ROLE_PICK] = {PREFIX_RO_INT03, PREFIX_RO_INT02, PREFIX_RO_INT01}
         }
         setDeckPosition(zoneReflect)
     end
-end
 
--- update bp strategy
----@param bpStrategy number
-local function updateBpStrategy(bpStrategy)
-    if bpStrategy == EnumBPStrategy.STANDARD then
+    if characterMode == EnumCharacterMode.BP then
         setBpDisplayBoardVisibility(true)
     else
         setBpDisplayBoardVisibility(false)
     end
+end
+
+-- update world (exploration zones only)
+---@param world number
+local function updateWorld(world)
+    -- clean up exploration zones
+    local publicService = GAME:getPublicService()
+    for _, zoneName in ipairs({NAME_ZONE_MOUNTAIN, NAME_ZONE_FOREST, NAME_ZONE_DUNGEON}) do
+        local zone = publicService:getPublicZone(zoneName)
+        if not zone then
+            error("fatal error: publicService:getPublicZone(\"" .. zoneName .. "\") is nil")
+        end
+        zone:destructDeck()
+    end
+
+    -- set new exploration decks
+    local zoneReflect = {
+        [NAME_ZONE_MOUNTAIN] = {PREFIX_DU_STD01, },
+        [NAME_ZONE_FOREST] = {PREFIX_DU_STD01, },
+        [NAME_ZONE_DUNGEON] = {PREFIX_DU_STD01, },
+    }
+    setDeckPosition(zoneReflect)
 end
 
 --- update game mode
@@ -220,8 +233,8 @@ function updateGameMode(data, forceUpdate)
     local settingsMap = {
         { key = "game_goal",    handler = updateGameGoal },
         { key = "deck_set",     handler = updateDeckSet },
-        { key = "enable_role",  handler = updateEnableRole },
-        { key = "bp_strategy",  handler = updateBpStrategy },
+        { key = "world",        handler = updateWorld },
+        { key = "character_mode", handler = updateCharacterMode },
     }
     local isSet = publicService:isGameModeSet()
     if isSet then
@@ -303,16 +316,16 @@ onButtonClickSwitchDeckSet = onButtonClickToggle(
     function() return GAME:getPublicService():getGameModeManager().deck_set end
 )
 
-onButtonClickSwitchRole = onButtonClickToggle(
-    "enable_role",
-    {false, true},
-    function() return GAME:getPublicService():getGameModeManager().enable_role end
+onButtonClickSwitchCharacterMode = onButtonClickToggle(
+    "character_mode",
+    {EnumCharacterMode.NONE, EnumCharacterMode.BP, EnumCharacterMode.RANDOM, EnumCharacterMode.FREE},
+    function() return GAME:getPublicService():getGameModeManager().character_mode end
 )
 
-onButtonClickSwitchBpStrategy = onButtonClickToggle(
-    "bp_strategy",
-    { EnumBPStrategy.RANDOM, EnumBPStrategy.STANDARD, EnumBPStrategy.FREE},
-    function() return GAME:getPublicService():getGameModeManager().bp_strategy end
+onButtonClickSwitchWorld = onButtonClickToggle(
+    "world",
+    {EnumWorld.WORLD_A, EnumWorld.WORLD_B},
+    function() return GAME:getPublicService():getGameModeManager().world end
 )
 
 
@@ -349,13 +362,8 @@ function onButtonClickSetGameModeFinished(_, player_clicker_color, _)
     updateGameMode({}, true)
 
     -- trigger game mode set event
-    local enable_role = gameModeManager.enable_role
-    local bp_strategy = gameModeManager.bp_strategy
-    if enable_role then
-        applyBPStrategy(bp_strategy)
-    else
-        setBpDisplayBoardVisibility(false)
-    end
+    local character_mode = gameModeManager.character_mode
+    applyBPStrategy(character_mode)
 
     -- extra setting solo mode
     if playerService:getSeatedPlayerNum() == 1 then

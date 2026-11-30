@@ -64,4 +64,19 @@ EnumDisplayBoardSort = Enum({TIME = 1, DIFFICULTY = 2})
 ---@field DEV_DECK number
 ---@field DEV_CONTAINER number
 ---@field DEV_CONTAINER_ITEM number
+---@field __call(number): boolean
 EnumItemOrigin = Enum({DEV_DECK = 1, DEV_CONTAINER = 2, DEV_CONTAINER_ITEM = 3})
+
+---@class EnumCharacterMode
+---@field NONE number
+---@field BP number
+---@field RANDOM number
+---@field FREE number
+---@field __call(number): boolean
+EnumCharacterMode = Enum({NONE = 0, BP = 1, RANDOM = 2, FREE = 3})
+
+---@class EnumWorld
+---@field WORLD_A number
+---@field WORLD_B number
+---@field __call(number): boolean
+EnumWorld = Enum({WORLD_A = 1, WORLD_B = 2})

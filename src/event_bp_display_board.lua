@@ -109,17 +109,27 @@ function onButtonClickBpDisplayAction(_, _, alt_click)
 end
 
 
-function applyBPStrategy(strategy)
+function applyBPStrategy(characterMode)
     local rolePickZone = GAME:getPublicService():getPublicZone(NAME_ZONE_ROLE_PICK)
     if not rolePickZone then
         error("fatal error: could not find role pick zone")
     end
 
-    if strategy == EnumBPStrategy.RANDOM then
-        -- shuffle role pick deck
+    if characterMode == EnumCharacterMode.NONE then
+    elseif characterMode == EnumCharacterMode.BP then
+        rolePickZone:destructDeck()
+        clearBpDisplayZone()
+
+        Wait.time(
+            function()
+                dealBpDisplayCards()
+            end,
+            1
+        )
+
+    elseif characterMode == EnumCharacterMode.RANDOM then
         rolePickZone:shuffleDeck()
 
-        -- deal role pick cards
         local dealNum = 5
         local playerService = GAME:getPlayerService()
         local playerList = playerService:getSeatedPlayerColorList()
@@ -134,18 +144,7 @@ function applyBPStrategy(strategy)
             1
         )
 
-    elseif strategy == EnumBPStrategy.STANDARD then
-        rolePickZone:destructDeck()
-        clearBpDisplayZone()
-
-        Wait.time(
-            function()
-                dealBpDisplayCards()
-            end,
-            1
-        )
-
-    elseif strategy == EnumBPStrategy.FREE then
+    elseif characterMode == EnumCharacterMode.FREE then
         rolePickZone:shuffleDeck()
     end
 

@@ -5,14 +5,14 @@ require("com/enum_const")
 ---@field deck_set number: default as EnumDeckSet.STD
 ---@field game_goal number: default as EnumGameGoal.QUICK
 ---@field is_solo number: default as EnumIsSolo.NO
----@field enable_role boolean: default as false
----@field bp_strategy number: default as EnumBPStrategy.FREE
+---@field character_mode number: default as EnumCharacterMode.NONE
+---@field world number: default as EnumWorld.WORLD_A
 ---@field setIsSet fun(self: GameModeManager, isSet: boolean): GameModeManager
 ---@field setDeckSet fun(self: GameModeManager, deckSet: number): GameModeManager
 ---@field setGameGoal fun(self: GameModeManager, gameGoal: number): GameModeManager
 ---@field setIsSolo fun(self: GameModeManager, isSolo: number): GameModeManager
----@field setEnableRole fun(self: GameModeManager, enableRole: boolean): GameModeManager
----@field setBPStrategy fun(self: GameModeManager, bpStrategy: number): GameModeManager
+---@field setCharacterMode fun(self: GameModeManager, characterMode: number): GameModeManager
+---@field setWorld fun(self: GameModeManager, world: number): GameModeManager
 ---@field set fun(self: GameModeManager, data: table): GameModeManager
 ---@field onSave fun(self: GameModeManager): table
 ---@field onSnapshot fun(self: GameModeManager): table
@@ -24,11 +24,11 @@ function FactoryCreateGameModeManager()
     ---@diagnostic disable-next-line: missing-fields
     local game_mode_manager = {
         is_set = false,
-        enable_role = false,
+        character_mode = EnumCharacterMode.NONE,
         deck_set = EnumDeckSet.STD,
         game_goal = EnumGameGoal.QUICK,
         is_solo = EnumIsSolo.NO,
-        bp_strategy = EnumBPStrategy.RANDOM
+        world = EnumWorld.WORLD_A
     }
 
     -- set functions
@@ -60,16 +60,16 @@ function FactoryCreateGameModeManager()
         return self
     end
 
-    function game_mode_manager:setEnableRole(enableRole)
-        if enableRole ~= nil and type(enableRole) == "boolean" then
-            self.enable_role = enableRole
+    function game_mode_manager:setCharacterMode(characterMode)
+        if EnumCharacterMode(characterMode) then
+            self.character_mode = characterMode
         end
         return self
     end
 
-    function game_mode_manager:setBPStrategy(bpStrategy)
-        if EnumBPStrategy(bpStrategy) then
-            self.bp_strategy = bpStrategy
+    function game_mode_manager:setWorld(world)
+        if EnumWorld(world) then
+            self.world = world
         end
         return self
     end
@@ -81,8 +81,8 @@ function FactoryCreateGameModeManager()
                 :setDeckSet(data.deck_set)
                 :setGameGoal(data.game_goal)
                 :setIsSolo(data.is_solo)
-                :setEnableRole(data.enable_role)
-                :setBPStrategy(data.bp_strategy)
+                :setCharacterMode(data.character_mode)
+                :setWorld(data.world)
         end
         return self
     end
@@ -93,8 +93,8 @@ function FactoryCreateGameModeManager()
             deck_set = self.deck_set,
             game_goal = self.game_goal,
             is_solo = self.is_solo,
-            enable_role = self.enable_role,
-            bp_strategy = self.bp_strategy,
+            character_mode = self.character_mode,
+            world = self.world,
         }
     end
 

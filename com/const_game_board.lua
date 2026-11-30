@@ -38,7 +38,7 @@ PARAM_GAME_BOARD_BUTTON_SWITCH_DECK_SET = {
 }
 
 PARAM_GAME_BOARD_BUTTON_SWITCH_ROLE = {
-    click_function="onButtonClickSwitchRole",
+    click_function="onButtonClickSwitchWorld",
     function_owner = self,
     width = GAME_BOARD_BUTTON_WIDTH, height = GAME_BOARD_BUTTON_HEIGHT,
     scale=GAME_BOARD_BUTTON_SCALE, font_size=GAME_BOARD_BUTTON_FONT_SIZE,
@@ -46,7 +46,7 @@ PARAM_GAME_BOARD_BUTTON_SWITCH_ROLE = {
 }
 
 PARAM_GAME_BOARD_BUTTON_SWITCH_BP_STRATEGY = {
-    click_function="onButtonClickSwitchBpStrategy",
+    click_function="onButtonClickSwitchCharacterMode",
     function_owner = self,
     width = GAME_BOARD_BUTTON_WIDTH, height = GAME_BOARD_BUTTON_HEIGHT,
     scale=GAME_BOARD_BUTTON_SCALE, font_size=GAME_BOARD_BUTTON_FONT_SIZE,
@@ -65,13 +65,14 @@ PARAM_GAME_BOARD_SWITCH_BUTTON_CHANGE = {
         [EnumDeckSet.DLC01] = {label ="环境-退标2", tooltip = "点击切换至环境-新手（A/B）", color = __BUTTON_COLOR_GREEN},
     },
     [3] = {
-        [false] = {label = "角色-禁用", tooltip = "点击启用角色", color = __BUTTON_COLOR_DEFAULT},
-        [true] = {label = "角色-启用", tooltip = "点击禁用角色", color = __BUTTON_COLOR_GREEN},
+        [EnumWorld.WORLD_A] = {label = "世界-A", tooltip = "点击切换至世界 B", color = __BUTTON_COLOR_DEFAULT},
+        [EnumWorld.WORLD_B] = {label = "世界-B", tooltip = "点击切换至世界 A", color = __BUTTON_COLOR_YELLOW},
     },
     [4] = {
-        [EnumBPStrategy.RANDOM] = {label ="BP-随机", tooltip = "点击切换至标准BP", color = __BUTTON_COLOR_DEFAULT},
-        [EnumBPStrategy.STANDARD] = {label ="BP-标准", tooltip = "点击切换至自由BP", color = __BUTTON_COLOR_PURPLE},
-        [EnumBPStrategy.FREE] = {label ="BP-自由", tooltip = "点击切换至随机BP", color = __BUTTON_COLOR_YELLOW},
+        [EnumCharacterMode.NONE] = {label = "角色-无", tooltip = "点击切换至 BP 角色", color = __BUTTON_COLOR_DEFAULT},
+        [EnumCharacterMode.BP] = {label = "角色-BP", tooltip = "点击切换至随机角色", color = __BUTTON_COLOR_GREEN},
+        [EnumCharacterMode.RANDOM] = {label = "角色-随机", tooltip = "点击切换至自由角色", color = __BUTTON_COLOR_PURPLE},
+        [EnumCharacterMode.FREE] = {label = "角色-自由", tooltip = "点击切换至无角色", color = __BUTTON_COLOR_YELLOW},
     },
 }
 
