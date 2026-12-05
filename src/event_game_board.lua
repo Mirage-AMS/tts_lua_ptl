@@ -210,8 +210,8 @@ local function updateWorld(world)
 
     -- set new exploration decks
     local zoneReflect = {
-        [NAME_ZONE_MOUNTAIN] = {PREFIX_DU_STD01, },
-        [NAME_ZONE_FOREST] = {PREFIX_DU_STD01, },
+        [NAME_ZONE_MOUNTAIN] = {PREFIX_MO_STD01, },
+        [NAME_ZONE_FOREST] = {PREFIX_FO_STD01, },
         [NAME_ZONE_DUNGEON] = {PREFIX_DU_STD01, },
     }
     setDeckPosition(zoneReflect)

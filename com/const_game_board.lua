@@ -65,8 +65,8 @@ PARAM_GAME_BOARD_SWITCH_BUTTON_CHANGE = {
         [EnumDeckSet.DLC01] = {label ="环境-退标2", tooltip = "点击切换至环境-新手（A/B）", color = __BUTTON_COLOR_GREEN},
     },
     [3] = {
-        [EnumWorld.WORLD_A] = {label = "世界-A", tooltip = "点击切换至世界 B", color = __BUTTON_COLOR_DEFAULT},
-        [EnumWorld.WORLD_B] = {label = "世界-B", tooltip = "点击切换至世界 A", color = __BUTTON_COLOR_YELLOW},
+        [EnumWorld.WORLD_A] = {label = "世界-标准", tooltip = "新世界开发中，尽情期待", color = __BUTTON_COLOR_DEFAULT},
+        [EnumWorld.WORLD_B] = {label = "世界-标准", tooltip = "新世界开发中，尽情期待", color = __BUTTON_COLOR_DEFAULT},
     },
     [4] = {
         [EnumCharacterMode.NONE] = {label = "角色-无", tooltip = "点击切换至 BP 角色", color = __BUTTON_COLOR_DEFAULT},
@@ -135,4 +135,4 @@ LIST_PARAM_SCRIPTING_ROLE_PICK = {
 -- variant
 GUID_GAME_BOARD = "ef690b"
 GUID_MECHANISM_BOARD = "939566"
-GUID_MECHANISM_BOARD_DLC03 = ""
+GUID_MECHANISM_BOARD_DLC03 = "049b23"
