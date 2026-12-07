@@ -119,18 +119,45 @@ function registerCard(deck, info)
         error("fatal error: info table length "..#info.." does not match card number " .. cardNum)
     end
 
-    -- register the deck
-    deck.setLock(true)
     local cardSet = {}
     local _initShift = 1.5
     local _eachShift = 0.5
+
+    -- closure to create a callback function for each card
+    local cardIndexByGuid = {}
+    local deckObjects = deck.getObjects()
+    if #deckObjects ~= cardNum then
+        error("fatal error: deck object count changed before card registration")
+    end
+    for idx, cardData in ipairs(deckObjects) do
+        if type(cardData.guid) ~= "string" or cardData.guid == "" then
+            error("fatal error: deck card GUID is missing at index " .. idx)
+        end
+        if cardIndexByGuid[cardData.guid] then
+            error("fatal error: duplicate deck card GUID at index " .. idx)
+        end
+        cardIndexByGuid[cardData.guid] = idx
+    end
+
+    -- register the deck
+    deck.setLock(true)
     local pos = deck.getPosition()
     pos.y = pos.y + _initShift + _eachShift * cardNum
 
-    -- closure to create a callback function for each card
-    local function createCallback(idx)
+    local completedCount = 0
+    local function createCallback()
         return function(spawnedObject)
+            -- takeObject callbacks may complete out of order; identify each card by its GUID.
+            local idx = cardIndexByGuid[spawnedObject.getGUID()]
+            if not idx then
+                error("fatal error: spawned card GUID is not in the original deck")
+            end
+            if cardSet[idx] then
+                error("fatal error: duplicate card callback for deck index " .. idx)
+            end
+
             cardSet[idx] = spawnedObject
+            completedCount = completedCount + 1
             spawnedObject.setLock(true)
             if info then
                 local cardInfo = info[idx]
@@ -143,23 +170,24 @@ function registerCard(deck, info)
     -- 生成卡牌
     for idx = 1, cardNum do
         deck.takeObject({
+            index = 0,
             position = pos,
-            callback_function = createCallback(idx)  -- 传递信息而非索引
+            callback_function = createCallback()
         })
         pos.y = pos.y - _eachShift
     end
 
     Wait.condition(
     function()
-        for _, eachCard in ipairs(cardSet) do
-            eachCard.setLock(false)
+        for idx = 1, cardNum do
+            cardSet[idx].setLock(false)
         end
         end,
     function()
-        return #cardSet == cardNum
+        return completedCount == cardNum
     end,
     2,
     function()
-        error("fatal error: card set size does not match expected number of cards: "..tostring(#cardSet))
+        error("fatal error: card set size does not match expected number of cards: "..tostring(completedCount))
     end)
 end
