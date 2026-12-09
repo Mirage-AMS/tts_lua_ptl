@@ -290,6 +290,10 @@ function FactoryCreateGame()
         -- init development mode settings
         if publicService:isDevMode() then
             addContextMenuItem("Quit Dev-Mode", QuitDevMode, false)
+            addContextMenuItem("Toggle Dev Deck Diagnostics", toggleDevDeckRegistrationDebug, false)
+            addContextMenuItem("Dump Dev Deck Order", function()
+                debugDevDeckRegistrationState()
+            end, false)
             print("当前脚本版本为 " .. SCRIPT_VERSION)
         else
             Wait.frames(

@@ -4,6 +4,70 @@ require("com/const_dev_board")
 require("com/object_type")
 require("src/card")
 
+local function isDevDeckRegistrationDebugTarget(prefix)
+    return DEV_DECK_REGISTRATION_DEBUG
+        and (DEV_DECK_REGISTRATION_DEBUG_PREFIX == nil or DEV_DECK_REGISTRATION_DEBUG_PREFIX == prefix)
+end
+
+local function logDevDeckSnapshot(prefix, phase, deck)
+    local objects = deck.getObjects()
+    print(string.format(
+        "[DEV-DECK-DEBUG][%s][%s] time=%s deckGuid=%s count=%d",
+        prefix,
+        phase,
+        tostring(Time.time),
+        tostring(deck.getGUID()),
+        #objects
+    ))
+    for idx, card in ipairs(objects) do
+        print(string.format(
+            "[DEV-DECK-DEBUG][%s][%s][%02d] guid=%s name=%s nickname=%s memo=%s cardID=%s deckID=%s quantity=%s",
+            prefix,
+            phase,
+            idx,
+            tostring(card.guid),
+            tostring(card.name),
+            tostring(card.nickname),
+            tostring(card.memo),
+            tostring(card.cardID),
+            tostring(card.deckID),
+            tostring(card.quantity)
+        ))
+    end
+end
+
+--- Toggle detailed diagnostics for development deck registration.
+function toggleDevDeckRegistrationDebug()
+    DEV_DECK_REGISTRATION_DEBUG = not DEV_DECK_REGISTRATION_DEBUG
+    local prefix = DEV_DECK_REGISTRATION_DEBUG_PREFIX or "all decks"
+    print(string.format(
+        "[DEV-DECK-DEBUG] enabled=%s prefix=%s",
+        tostring(DEV_DECK_REGISTRATION_DEBUG),
+        prefix
+    ))
+end
+
+--- Dump the current contained-card order for one deck or the configured debug target.
+---@param prefix string|nil
+function debugDevDeckRegistrationState(prefix)
+    local publicService = GAME:getPublicService()
+    local targetPrefix = prefix or DEV_DECK_REGISTRATION_DEBUG_PREFIX
+    local found = false
+    for _, deckPrefix in ipairs(DECK_LIST) do
+        if targetPrefix == nil or targetPrefix == deckPrefix then
+            local deck = publicService:getDevDeck(deckPrefix)
+            if not deck or not isCardLike(deck) then
+                error("fatal error: getDevDeck[" .. deckPrefix .. "] is nil")
+            end
+            logDevDeckSnapshot(deckPrefix, "manual-snapshot", deck)
+            found = true
+        end
+    end
+    if not found then
+        error("fatal error: development deck prefix not found: " .. tostring(targetPrefix))
+    end
+end
+
 -- registerDeckInfo: Register deck information for the game.
 function registerDeckInfo()
 
@@ -32,6 +96,9 @@ function registerDeckInfo()
         if not isCardLike(eachDeck) then
             error("fatal error: getDevDeck[" .. prefix .. "] is nil")
         end
+        if isDevDeckRegistrationDebugTarget(prefix) then
+            logDevDeckSnapshot(prefix, "before-extraction", eachDeck)
+        end
 
         -- info
         local eachInfo = {}
@@ -44,7 +111,7 @@ function registerDeckInfo()
             table.insert(eachInfo, eachCardInfo)
         end
 
-        registerCard(eachDeck, eachInfo)
+        registerCard(eachDeck, eachInfo, prefix)
     end
 end
 
@@ -67,6 +134,9 @@ function checkDeckInfo()
             error("fatal error: getDevDeck[" .. prefix .. "] is nil")
         end
         local eachDeckGetObjects = eachDeck.getObjects()
+        if isDevDeckRegistrationDebugTarget(prefix) then
+            logDevDeckSnapshot(prefix, "after-merge", eachDeck)
+        end
 
         --- check count
         if #eachDeckGetObjects ~= #eachDeckInfo then
@@ -77,6 +147,18 @@ function checkDeckInfo()
         for idx, eachCard in ipairs(eachDeckGetObjects) do
             if eachCard.name ~= eachDeckInfo[idx] then
                 print("warning: devDeck[" .. prefix .. "] card name mismatch" .. eachCard.name .. " != " .. eachDeckInfo[idx])
+            end
+            if isDevDeckRegistrationDebugTarget(prefix) then
+                local expectedMemo = prefix .. "_" .. string.format("%02d", idx)
+                if eachCard.memo ~= expectedMemo then
+                    print(string.format(
+                        "[DEV-DECK-DEBUG][%s][after-merge][%02d] memo mismatch actual=%s expected=%s",
+                        prefix,
+                        idx,
+                        tostring(eachCard.memo),
+                        expectedMemo
+                    ))
+                end
             end
         end
     end

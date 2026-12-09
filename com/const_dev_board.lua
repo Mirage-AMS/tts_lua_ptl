@@ -34,6 +34,9 @@ DECK_LIST = {
     PREFIX_LG_STD01, PREFIX_AC_STD01, PREFIX_AC_STD02,
 }
 
+DEV_DECK_REGISTRATION_DEBUG = false
+DEV_DECK_REGISTRATION_DEBUG_PREFIX = PREFIX_CO_STD01
+
 DECK_INFO = {
     -- Exploration ----------------------------------------------------
     [PREFIX_MO_STD01] = {
