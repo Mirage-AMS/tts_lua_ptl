@@ -66,17 +66,67 @@ function checkDeckInfo()
         if eachDeck == nil or not isCardLike(eachDeck) then
             error("fatal error: getDevDeck[" .. prefix .. "] is nil")
         end
-        local eachDeckGetObjects = eachDeck.getObjects()
+        local deckData = eachDeck.getData()
+        local containedObjects = deckData and deckData.ContainedObjects or nil
 
-        --- check count
-        if #eachDeckGetObjects ~= #eachDeckInfo then
-            error("fatal error: devDeck[" .. prefix .. "] card count mismatch" .. #eachDeckGetObjects .. " != " .. #eachDeckInfo)
+        local slices = {}
+        local cardIDTextList = {}
+        local deckID = nil
+        local slicesValid = containedObjects ~= nil
+        if slicesValid then
+            for _, eachCard in ipairs(containedObjects) do
+                table.insert(cardIDTextList, tostring(eachCard.CardID))
+                local cardID = tonumber(eachCard.CardID)
+                if cardID == nil then
+                    slicesValid = false
+                    break
+                end
+                local currentDeckID = math.floor(cardID / 100)
+                if deckID == nil then
+                    deckID = currentDeckID
+                elseif currentDeckID ~= deckID then
+                    slicesValid = false
+                    break
+                end
+                table.insert(slices, cardID % 100)
+            end
+        end
+        if slicesValid then
+            table.sort(slices)
+            for pos, slice in ipairs(slices) do
+                if slice ~= pos - 1 then
+                    slicesValid = false
+                    break
+                end
+            end
         end
 
-        --- check specific card
-        for idx, eachCard in ipairs(eachDeckGetObjects) do
-            if eachCard.name ~= eachDeckInfo[idx] then
-                print("warning: devDeck[" .. prefix .. "] card name mismatch" .. eachCard.name .. " != " .. eachDeckInfo[idx])
+        if not slicesValid then
+            print(string.format(
+                "warning: devDeck[%s] card slices abnormal (possibly spliced deck), skip validation, cardIDs={%s}",
+                prefix, table.concat(cardIDTextList, ",")))
+        elseif #containedObjects ~= #eachDeckInfo then
+            --- check count
+            print(string.format(
+                "warning: devDeck[%s] card count mismatch %d != %d, skip validation",
+                prefix, #containedObjects, #eachDeckInfo))
+        else
+            --- check specific card
+            for idx, eachCard in ipairs(containedObjects) do
+                local actualName = eachCard.Nickname or eachCard.name
+                local slice = eachCard.CardID % 100
+                if actualName ~= eachDeckInfo[idx] then
+                    print(string.format(
+                        "warning: devDeck[%s] card name mismatch at container[%d] cardID=%s slice=%d %s != %s",
+                        prefix, idx, tostring(eachCard.CardID), slice,
+                        tostring(actualName), tostring(eachDeckInfo[idx])))
+                end
+                if actualName ~= eachDeckInfo[slice + 1] then
+                    print(string.format(
+                        "warning: devDeck[%s] card image/name mismatch at container[%d] cardID=%s slice=%d %s != %s",
+                        prefix, idx, tostring(eachCard.CardID), slice,
+                        tostring(actualName), tostring(eachDeckInfo[slice + 1])))
+                end
             end
         end
     end
