@@ -117,14 +117,14 @@ function checkDeckInfo()
                 local slice = eachCard.CardID % 100
                 if actualName ~= eachDeckInfo[idx] then
                     print(string.format(
-                        "warning: devDeck[%s] card name mismatch at container[%d] cardID=%s slice=%d %s != %s",
-                        prefix, idx, tostring(eachCard.CardID), slice,
+                        "NameError: %s-%s %s-%s-%s, %s expected",
+                        prefix, tostring(idx), tostring(eachCard.CardID), tostring(slice + 1),
                         tostring(actualName), tostring(eachDeckInfo[idx])))
                 end
                 if actualName ~= eachDeckInfo[slice + 1] then
                     print(string.format(
-                        "warning: devDeck[%s] card image/name mismatch at container[%d] cardID=%s slice=%d %s != %s",
-                        prefix, idx, tostring(eachCard.CardID), slice,
+                        "ImageError: %s-%s %s-%s-%s, %s expected",
+                        prefix, tostring(idx), tostring(eachCard.CardID), tostring(slice + 1),
                         tostring(actualName), tostring(eachDeckInfo[slice + 1])))
                 end
             end
